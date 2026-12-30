@@ -1016,8 +1016,15 @@ h1 a:focus-visible {
        edge. --url-notes-space rides on the bottom: the error doors'
        measured room (0 at rest; the JS parks the strip's height plus
        its 0.45rem step there), so an error EXTENDS THE BOX DOWNWARD
-       and the link rows never move (see .url-notes above). */
-    padding: var(--rhythm-g) 2rem calc(var(--rhythm-g) - 2px + var(--url-notes-space, 0px));
+       and the link rows never move (see .url-notes above).
+       The SIDES run one --space-5 step (24px), not the full gap: the
+       box's inner horizontal air reads as margins around the two
+       columns, and the trimmed step hands the reclaimed width to the
+       text column — the fitted headline grows a size sooner on narrow
+       windows and the address field shows more of its invitation. The
+       paper keeps its own tighter 1rem sides (see the print block),
+       which now sits one step under the screen's, as before. */
+    padding: var(--rhythm-g) 1.5rem calc(var(--rhythm-g) - 2px + var(--url-notes-space, 0px));
     text-align: center;
     cursor: pointer;
     /* Anchors the marching outline's SVG (below) to the box. */
@@ -1257,12 +1264,18 @@ body.picker-shield .drop-zone .dz-outline {
     .dz-layout:not(.dz-stacked) .dz-text {
         display: flex;
         flex-direction: column;
-        /* flex-start, not space-between: the headline, the tagline
-           block and the web-address rows read top-down. The row stack's
-           own bottom edge (not its top) is the flexible one — see the
-           .url-import rule below for how the shared bottom edge and the
-           downward-growing rows both hold. */
-        justify-content: flex-start;
+        /* The five blocks (headline, speed line, product note, acceptance
+           line, web-address rows) spread between ONE top edge (the
+           headline's first line sits on the book's top edge) and ONE
+           bottom edge (the row stack's own). space-between hands the
+           column's slack to the FOUR inner steps EQUALLY — one equal
+           share each, on top of the floors the base rules set — so the
+           four steps stay identical to each other at every window,
+           whatever the artwork column's height forces. (This is the
+           printed sheet's own system — the paper spread below speaks the
+           same pool — so screen and paper now agree on the spacing
+           story.) */
+        justify-content: space-between;
     }
 
     /* Lift the headline by its line-box leading so the first line's
@@ -1283,19 +1296,14 @@ body.picker-shield .drop-zone .dz-outline {
        end on the mirrored edge even if a platform's fonts change the
        button's width. The input's narrow-screen size cap steps aside
        here, so the field stretches to meet the button instead of
-       stranding it. Later rows are field alone, same edge. */
+       stranding it. Later rows are field alone, same edge. The stack
+       still rides the column's BOTTOM edge — space-between on .dz-text
+       (see above) pins the last child there, so an added row extends
+       the stack DOWNWARD into the box while the four inner steps ease
+       toward their floors, each giving up the SAME share (the equal
+       steps hold). */
     .dz-layout:not(.dz-stacked) .url-import {
         justify-content: space-between;
-        /* The row stack rides the column's BOTTOM edge (margin-top:
-           auto eats the column's slack from ABOVE the stack), so with
-           rows already filling the column the auto margin is zero and
-           the stack sits right after the tagline block, and an added
-           row extends the stack DOWNWARD; while slack remains, a new
-           row spends it first (the stack's top edge eases up a step,
-           never past the tagline block, whose own height is fixed).
-           The note's own 12px step (--space-3, its margin-bottom) keeps
-           the note-to-rows gap fixed whatever the stack holds. */
-        margin-top: auto;
     }
 
     /* The license stack (Massachusetts Institute of Technology License
@@ -1309,42 +1317,6 @@ body.picker-shield .drop-zone .dz-outline {
 
     .dz-layout:not(.dz-stacked) .url-field {
         max-width: none;
-    }
-
-    /* The tagline block keeps its NATURAL height (flex: 0 0 auto): it
-       takes no share of the column's slack, so the two statements read
-       as one tight pair under the headline instead of stretching to
-       fill the box — and, crucially, adding link rows can never slide
-       the rows up: the block is fixed, the row stack's top edge is
-       pinned, and every new row goes DOWN (the column's slack sits
-       below the rows, and the box grows downward only when the slack
-       is used up). Inside the block, the speed line and the note each
-       keep their fixed floor gaps (see below). */
-    .dz-layout:not(.dz-stacked) .dz-taglines {
-        flex: 0 0 auto;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .dz-layout:not(.dz-stacked) .dz-taglines .dz-tagline {
-        /* Fixed floor instead of a stretch seat: this much air always
-           sits between the headline and the speed line, whatever the
-           link-row stack below holds. */
-        padding-top: 0.75rem;
-    }
-
-    .dz-layout:not(.dz-stacked) .dz-taglines .dz-tagline-sub {
-        /* The floor BETWEEN the two statements: the pair never crowds
-           and never stretches apart — the statements read as one tight
-           pair in every state. */
-        padding-top: 1.05rem;
-    }
-
-    /* The headline lets go of its own fixed step below it: the speed
-       line's padding floor owns the gap now, so the headline-to-speed
-       distance is the one floor value, not floor plus a stale margin. */
-    .dz-layout:not(.dz-stacked) .dz-text h2 {
-        margin-bottom: 0;
     }
 }
 
@@ -1369,12 +1341,14 @@ body.picker-shield .drop-zone .dz-outline {
 .drop-zone h2 {
     font-size: 2.5rem;
     line-height: 1.35;
-    /* Gap between the headline and the tagline pair riding under it
-       (every layout — the pair sits right below these rows; the
-       web-address rows follow the pair's own bottom margin in the
-       stacked layouts, and ride the shared bottom edge in the
-       side-by-side one). */
-    margin-bottom: var(--space-5);
+    /* NO bottom margin: the headline-to-speed-line step belongs entirely
+       to the speed line's own floor (.dz-tagline's rhythm-gap margin) in
+       every layout — an own margin under the headline would ride on top
+       of that floor and reopen the uneven-gap stretch the floors
+       replaced. (The stacked flows reach the same floor by margin
+       collapsing: the headline's zero collapses under the speed line's
+       14.5px.) */
+    margin-bottom: 0;
 }
 
 /* The headline breaks into THREE rows by hand: row one is its own block
@@ -1459,13 +1433,26 @@ body.picker-shield .drop-zone .dz-outline {
 /* The tagline pair: the speed line (under the headline) and the
    one-sentence product note (above the web-address row). Both sentences
    center themselves in the column (text-align: center) — every wrapped
-   row shares the column's middle. The note leads into the web-address
-   row with one 12px step (--space-3), so the row reads as the note's own
-   continuation in the flow layouts. The wide layout instead stretches
-   the block between headline and row (see the min-width: 1151px block):
-   the note pins above the row, and the speed line rides midway between
-   the headline and the note. */
+   row shares the column's middle. The wrapper is a TRANSPARENT BOX
+   (display: contents): it keeps the three sentences grouped in the
+   markup while the layout sees them as direct children of .dz-text —
+   one spacing pool for the whole column (see .dz-text), in the wide
+   layout and the stacked flows alike, screen and paper.
+   The VERTICAL GAPS are ONE distance: every step between the column's
+   five blocks (headline -> speed line -> product note -> acceptance
+   line -> web-address rows) measures the rhythm gap --rhythm-g (32px)
+   AT THE INK — the distance the eye sees, box edge to box edge minus
+   each pair's own half-leading. The floors below carry the pair's
+   calibration (measured off the fitted home screen: the headline's
+   large line box gives back 17.5px below its letters, the speed line
+   11.8 around its step, the note pair 8.8, the acceptance line 3.5
+   above the row border), so all four steps READ as the same 32px
+   whatever the type sizes — the uneven 30/35/44/40 stretch they
+   replaced is gone. The wide layout spreads the column's slack across
+   the four steps EQUALLY on top of the floors (see .dz-text), so the
+   steps stay identical to each other at every window. */
 .dz-taglines {
+    display: contents;
     margin: 0;
     text-align: center;
 }
@@ -1480,33 +1467,58 @@ body.picker-shield .drop-zone .dz-outline {
    the delete buttons' glyphs carry at rest — theme-adaptive, so it stays
    readable on both themes) while its app-name link keeps the gradient
    ink the shared anchor rule paints. The .drop-zone prefix out-ranks the
-   shared .drop-zone p ink that would otherwise keep the line gray. */
+   shared .drop-zone p ink that would otherwise keep the line gray.
+   The headline-to-speed step: the floor is the rhythm gap MINUS the
+   17.5px the two line boxes give back around their letters (the fitted
+   headline's caps row leaves 12.2px of box below its ink, the speed
+   line 5.3 above its own), so the visible step reads the full 32px.
+   The margin sits on the SPEED LINE, not a wrapper padding: the wrapper
+   is display: contents now and the step holds in every layout. */
 .drop-zone .dz-tagline {
+    margin-top: calc(var(--rhythm-g) - 17.5px);
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--del-rest-ink);
 }
 
 .dz-tagline-sub {
-    margin-top: 0.4rem;
-    /* TWO EVEN LINES: no hand-placed break — balance splits
-       the sentence at whatever width it meets, so the two lines (three
-       when the column is narrow, as on the printed home sheet) carry
-       near-equal amounts of text instead of a full line over a stub.
-       Engines without balance wrap exactly as before. */
+    /* The speed-to-note step: rhythm gap minus the 11.8px the pair's
+       line boxes give back (the speed line 6.5 below its ink, the note
+       5.3 above its own). The old 0.4rem margin rode ON TOP of the
+       wide layout's padding floor and made this step the big one —
+       the floor owns the whole distance now. */
+    margin-top: calc(var(--rhythm-g) - 11.8px);
+    /* TWO EVEN LINES (three when the column is narrow): no
+       hand-placed break — balance splits the sentence at whatever
+       width it meets, so the wrapped lines carry near-equal amounts of
+       text instead of a full line over a stub. Engines without balance
+       wrap exactly as before. At the shared 1.05rem size the
+       sentence's balanced halves need ~640px of measure: the stacked
+       column spans the whole stage and holds the two lines, while the
+       side-by-side column gives 570px — there the note settles on
+       three balanced lines, the same concession the printed home sheet
+       always had. The size stays pinned to the speed line's on
+       purpose; widening the stage to buy the second line was tried and
+       rejected — every horizontal length keeps its designed value. */
     text-wrap: balance;
-    /* The 12px step (--space-3) between the note and the web-address
-       rows below it: the note sits one fixed variable above the first
-       field in every
-       layout (flow layouts reach it by margin collapsing; the wide layout
-       keeps it there too — see the min-width block, which never
-       stretches this line to the block's bottom edge). */
-    margin-bottom: var(--space-3);
+    /* The note and the acceptance line below it share ONE step (the next
+       rule), and the acceptance line keeps NO bottom margin: the step to
+       the web-address rows belongs to .url-import's own floor (see its
+       rule), so the four vertical steps stay independent and equal. */
+    margin-bottom: 0;
     /* Same size as the processing-speed statement above it: the two
        sentences read as one pair, the note directly under the speed
        line in every layout. */
     font-size: 1.05rem;
     line-height: 1.5;
+}
+
+/* The note-to-acceptance step: the same rhythm gap minus this pair's
+   8.8px of line-box give-back (5.3 below the note's ink, 3.5 above the
+   acceptance line's own) — the adjacent-sibling selector lifts ONLY the
+   second sentence's floor above the first's. */
+.dz-tagline-sub + .dz-tagline-sub {
+    margin-top: calc(var(--rhythm-g) - 8.8px);
 }
 
 /* The app's name inside each line: the headline's clipped-gradient ink
@@ -1548,13 +1560,17 @@ body.picker-shield .drop-zone .dz-outline {
    field's left edge (absolute overlay, the input's left padding clears
    it), so a press that appends a row never reflows the row above — and
    the error doors hung under the first field keep their geometry no
-   matter how many rows stack up. */
+   matter how many rows stack up. The acceptance line's step down to the
+   first row is the column's own floor: rhythm gap minus the 3.5px the
+   acceptance line's line box gives back below its ink (the row's border
+   adds none), so the last of the four vertical steps reads the same
+   32px the other three do. */
 .url-import {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0.45rem;
-    margin-top: var(--space-2);
+    margin-top: calc(var(--rhythm-g) - 3.5px);
 }
 
 .url-row {
@@ -1653,7 +1669,7 @@ body.picker-shield .drop-zone .dz-outline {
 }
 
 /* The credit lines ("Website Created by ... / Revamped Website by ... /
-   Entirely Upgraded by ... / Massachusetts Institute of Technology License
+   Entirely Enhanced by ... / Massachusetts Institute of Technology License
    / JavaScript Zip Version 3.10.2 Library") start on the SAME one-gap step the
    column's flex gap already gives every other pair of neighbors: no extra
    margin, so the text lines under the book artwork — example trigger and
@@ -8302,7 +8318,9 @@ body.chapter-reader-open {
 
     .drop-zone h2 {
         font-size: 1.75rem;
-        margin-bottom: var(--space-5);
+        /* The base rule's zero holds: the speed line's floor owns the
+           headline-to-speed step at every size. */
+        margin-bottom: 0;
     }
 
     .icon-container svg {
@@ -8820,6 +8838,24 @@ html.app-idle *, html.app-idle *::before, html.app-idle *::after {
         grid-column: 1 / -1;
     }
 
+    /* The Analyzed Library strip prints as ONE piece: heading and cards
+       together, never the heading stranded at a page's bottom edge with
+       its cards on the next sheet. The strip's first card row is ~416px
+       (the 400px tile + its overhang lane) — on A4 the report box above
+       leaves ~330px under the "Analyzed Library" heading, so the cards
+       can never fit page one and the engine broke after the heading,
+       stranding it over a third of blank paper (the measured home
+       print). break-inside: avoid moves the WHOLE strip to the next
+       page when the cards don't fit — the break becomes deliberate
+       (page one: the home sheet's report box; page two: the library
+       roster, heading on top) — and on taller papers (US Letter keeps
+       ~478px free) the strip still fits page one and nothing moves. A
+       library longer than one page fragments from its new page start
+       the same way, heading always riding the first card row. */
+    .recent-books {
+        break-inside: avoid;
+    }
+
     /* The submission box keeps the software's left/right split on paper:
        the ≤1150px screen query stacks the columns and the paper's content
        box (~740px) matches it, so a home print stacked the book above
@@ -8929,11 +8965,27 @@ html.app-idle *, html.app-idle *::before, html.app-idle *::after {
 
     /* The dissolved wrapper's children still carry their screen margins
        onto paper — zero them here, or each margin would ride ON TOP of
-       its equal gap share and re-open the uneven spacing. */
+       its equal gap share and re-open the uneven spacing. (The screen's
+       rhythm-gap floors live on these margins now — the paper's own
+       equal spread replaces them wholesale.) */
     .dz-text h2,
     .dz-text .dz-tagline,
     .dz-text .dz-tagline-sub {
         margin: 0 !important;
+    }
+
+    /* The example line runs one step above the credits on screen (1rem
+       against their 0.65rem), and nowrap makes it the SIDE column's
+       widest line — on paper that 1rem line pinned the artwork column
+       wide and starved the headline column (the 0.95rem headline's
+       second row then wrapped mid-phrase on wide-metric platform
+       fonts). Paper runs the example one step under its screen size —
+       still above the 0.65rem credits, so the stack keeps its
+       hierarchy — and the side column's widest line falls back to the
+       credit lines, handing the headline column the room its three
+       rows need. */
+    .drop-zone .dz-example {
+        font-size: 0.75rem;
     }
 
     .drop-zone .dz-credit {
@@ -9485,14 +9537,17 @@ html.app-idle *, html.app-idle *::before, html.app-idle *::after {
         </button>
         <!-- The app-download button: the left corner's second seat,
              immediately right of the download-file button, and the home
-             view's own — showView shows it there and nowhere else, AND
-             only once the browser has actually offered an install
-             (beforeinstallprompt). Where no offer can exist — the file
-             opened from disk, browsers without install support — a click
-             could only ever save a renamed copy of the same file, so the
-             tile never shows at all (the file-download button beside it
-             is the copy door). The click delivers the app as a classic
-             download when an offer is declined or lost (see
+             view's own — showView shows it there and nowhere else, in
+             every context where an app download can actually happen (a
+             hosted copy, a preview frame, a sandboxed host). The one
+             exception is the file opened straight from disk (file://):
+             the document there IS the app, no install offer can exist,
+             and a press could only ever save a renamed copy of the same
+             file — the file-download button beside it is already the
+             copy door, so the tile never shows in that mode (see
+             syncCornerSeats). A live install offer (beforeinstallprompt)
+             upgrades the press to a genuine install; without one, the
+             click delivers the app as a classic download (see
              downloadAppCopy): the browser answers with its own download
              card, and where a host refuses the save (a sandboxed preview
              frame, a CSP-sandboxed file host) the click raises the escape
@@ -9576,7 +9631,7 @@ html.app-idle *, html.app-idle *::before, html.app-idle *::after {
                                  the side column's widest line the Revamped
                                  credit's 50 characters, so the box keeps its
                                  text-left / text-right shape instead of
-                                 widening to the sentence. "Entirely Upgraded
+                                 widening to the sentence. "Entirely Enhanced
                                  by" reads as plain words; the model name
                                  carries the link to the General Language
                                  Model family's listing, and the name
@@ -9588,7 +9643,7 @@ html.app-idle *, html.app-idle *::before, html.app-idle *::after {
                                  the headline's two halves of "Electronic
                                  Publication" stay split only because their
                                  rows sit on different alignments). -->
-                            <p class="dz-credit">Entirely Upgraded by <a href="https://en.wikipedia.org/wiki/GLM_(AI)#Models" target="_blank" rel="noopener noreferrer">General Language Model<br>5.5 Flash</a> Using Maximum Reasoning For Free</p>
+                            <p class="dz-credit">Entirely Enhanced by <a href="https://en.wikipedia.org/wiki/GLM_(AI)#Models" target="_blank" rel="noopener noreferrer">General Language Model<br>5.5 Flash</a> Using Maximum Reasoning For Free</p>
                             <p class="dz-credit dz-license"><a class="dz-mit" href="https://en.wikipedia.org/wiki/MIT_License" target="_blank" rel="noopener noreferrer">Massachusetts Institute of Technology License</a><a class="dz-jszip" href="http://stuk.github.io/jszip/" target="_blank" rel="noopener noreferrer">JavaScript Zip Version 3.10.2 Library</a></p>
                         </div>
                         <div class="dz-text">
@@ -9721,7 +9776,7 @@ html.app-idle *, html.app-idle *::before, html.app-idle *::after {
                                                 <polyline points="13 5 20 12 13 19"></polyline>
                                             </svg>
                                         </button>
-                                        <input type="text" id="url-import-input" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Links to Electronic Publication Files or Web Pages are Accepted" aria-label="Web address of an electronic publication file or web page to import">
+                                        <input type="text" id="url-import-input" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Links to Electronic Publication Files or Websites are Accepted" aria-label="Web address of an electronic publication file or web page to import">
                                     </div>
                                     <button type="button" class="btn-secondary url-paste-btn">Paste Link</button>
                                 </div>
@@ -14791,11 +14846,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // paints the FIRST frame right.
         if (!restoringReport) {
             printBtn.classList.remove('hidden');
-            // First paint only: no install offer is adopted yet, so the
-            // app tile is still hidden and the print button starts in
-            // the second seat. The tile's offer listener re-runs the
-            // seats when (and only when) an offer actually lands.
-            printBtn.classList.toggle('print-home-seat', true);
+            // The tile's visibility never waits for an install offer: a
+            // served copy can always deliver the app (offer or classic
+            // download — see syncCornerSeats), so first paint shows the
+            // tile everywhere but the local-file mode, and the print
+            // button starts in the outer home seat beside it. In
+            // local-file mode the tile stays hidden and the print button
+            // keeps the second seat — the exact state showView derives.
+            downloadAppBtn.classList.toggle('hidden', LOCAL_FILE_MODE);
+            printBtn.classList.toggle('print-home-seat', !LOCAL_FILE_MODE);
             printBtn.setAttribute('aria-label', 'Print the submission screen');
         }
         if (!s || (s.view !== 'library' && s.view !== 'detail')
@@ -15758,27 +15817,37 @@ document.addEventListener('DOMContentLoaded', () => {
     // repapers whichever is on screen — the label names the paper each
     // view becomes) and stands one seat FURTHER OUT on the home view,
     // right of the app-download button (order: file copy, app copy,
-    // print). The app-download tile shows only while the browser holds a
-    // live install offer (beforeinstallprompt — see installOffer): where
-    // no offer can exist — the file opened straight from disk (file://),
-    // a browser without install support, an already-installed app — a
-    // press could only ever save a renamed copy of the same file, which
-    // is the FILE button's job (the sheet glyph beside it), so the tile
-    // never shows there and the print button keeps the second seat with
-    // no gap. When an offer arrives mid-session the listener re-runs this
-    // for the view already on screen. Without a visible argument the
-    // currently open section is derived.
+    // print). The app-download tile shows wherever an app download can
+    // actually happen — every served context (a hosted copy, a sandboxed
+    // preview frame, a CSP-sandboxed file host): the press either runs a
+    // live install offer (beforeinstallprompt — see installOffer) or
+    // delivers the app as a classic download, and where a host swallows
+    // the save the click raises the escape card instead of dying silently
+    // (see downloadAppCopy). The ONE world where the tile stays hidden is
+    // the file opened straight from disk (file://, LOCAL_FILE_MODE): the
+    // document there IS the app, no install offer can exist, and the FILE
+    // button beside it (the sheet glyph) is already the copy door — so the
+    // tile never shows there and the print button keeps the second seat
+    // with no gap. When an offer arrives mid-session the listener re-runs
+    // this for the view already on screen (the offer upgrades the press,
+    // never the visibility). Without a visible argument the currently
+    // open section is derived.
     function syncCornerSeats(visible) {
         if (visible === undefined) {
             visible = [uploadSection, processingSection, resultsSection, librarySection]
                 .find((s) => !s.classList.contains('hidden')) || uploadSection;
         }
-        const tileAvailable = !!installOffer && !LOCAL_FILE_MODE;
+        const tileAvailable = !LOCAL_FILE_MODE;
         const printSeat = visible === resultsSection || visible === librarySection
             || visible === uploadSection;
         printBtn.classList.toggle('hidden', !printSeat);
+        // The home seat (one button further out) belongs to the print
+        // button exactly while the app tile stands beside it: tile shown
+        // — home, app copy, print, no overlap; tile hidden (local-file
+        // mode) — the print button keeps the second seat and no gap
+        // opens (see .print-btn.print-home-seat).
         printBtn.classList.toggle('print-home-seat',
-            visible === uploadSection && !tileAvailable);
+            visible === uploadSection && tileAvailable);
         // The app copy stays reachable while a batch loads too: the
         // processing view keeps the button (a long parse is exactly when a
         // reader may want to grab the app and go).
@@ -15991,16 +16060,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Install offers: the browser raises beforeinstallprompt only where
     // the page truly qualifies as an installable app (the runtime
     // manifest above plus an install-capable origin — a local file never
-    // qualifies, by Chrome's own rule). That event is the app tile's
-    // whole visibility contract: wherever no offer can exist, a press
-    // could only ever save a renamed copy of the same file, so the tile
-    // stays hidden (see syncCornerSeats). The event is held here instead
-    // of letting Chrome show its card on its own schedule, so the
-    // app-download button stays the one place the install happens from.
-    // The head script may have caught an offer before this script booted
-    // (the manifest is live from first parse) — adopt it. appinstalled
-    // clears the hold and pulses both save controls: the app just landed
-    // as a real installed app.
+    // qualifies, by Chrome's own rule). The offer is the tile's PRESS
+    // upgrade, not its visibility: the tile shows wherever an app
+    // download can happen (see syncCornerSeats), and where an offer
+    // exists the same press becomes a genuine install instead of a
+    // classic download. The event is held here instead of letting Chrome
+    // show its card on its own schedule, so the app-download button
+    // stays the one place the install happens from. The head script may
+    // have caught an offer before this script booted (the manifest is
+    // live from first parse) — adopt it. appinstalled clears the hold
+    // and pulses both save controls: the app just landed as a real
+    // installed app.
     let installOffer = (window.__earlyInstallOffer) || null;
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
