@@ -16090,17 +16090,25 @@ document.addEventListener('DOMContentLoaded', () => {
             // An available install offer wins: the browser's own install
             // card asks, and accepting puts the analyzer on the machine
             // as a standalone app (own window, own icon, no browser
-            // chrome). Declining falls through to the file copy below,
-            // so the press still delivers something — and the file copy
-            // remains the take-it-anywhere offline medium.
+            // chrome). A DISMISSED card — Cancel, or a Learn More click
+            // that closes it — is the user's answer, and it is respected:
+            // the press ends there, with NO file copy riding along. Only
+            // a prompt() that cannot even show its card falls back to the
+            // file copy, because there the press delivered nothing yet.
             if (installOffer) {
                 const offer = installOffer;
                 installOffer = null;
                 try {
                     offer.prompt();
-                    offer.userChoice.then((choice) => {
-                        if (!choice || choice.outcome !== 'accepted') downloadAppCopy();
-                    }).catch(() => downloadAppCopy());
+                    offer.userChoice.then(() => {
+                        // accepted: the browser fires appinstalled, whose
+                        // handler pulses both save controls. dismissed
+                        // (Cancel / Learn More): the user said no — the
+                        // press must not surprise-save the file copy.
+                    }).catch(() => {
+                        // the engine gave no verdict at all: treat it
+                        // exactly like a decline — no download.
+                    });
                 } catch (err) {
                     installOffer = null;
                     downloadAppCopy();
